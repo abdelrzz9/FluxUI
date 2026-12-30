@@ -49,6 +49,7 @@ export 'src/core/primitives/index.dart';
 export 'src/core/theme/app_theme.dart';
 export 'src/core/theme/app_theme_tokens.dart';
 export 'src/core/theme/extensions/index.dart';
+export 'src/core/theme/flux_dynamic_color.dart';
 export 'src/core/theme/flux_high_contrast_theme.dart';
 export 'src/core/theme/flux_theme_data.dart';
 export 'src/core/extensions/app_theme_context_extensions.dart';

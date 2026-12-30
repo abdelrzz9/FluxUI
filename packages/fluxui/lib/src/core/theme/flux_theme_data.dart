@@ -3,6 +3,7 @@ import 'package:flutter_ui_tokens/index.dart';
 
 import 'app_theme_tokens.dart';
 import 'extensions/index.dart';
+import 'flux_dynamic_color.dart';
 
 /// Composable container that bundles all focused FluxUI [ThemeExtension]s and
 /// registers them into a Material [ThemeData].
@@ -72,6 +73,17 @@ final class FluxThemeData {
       navigation: FluxNavigationTheme.regular(),
       overlay: FluxOverlayTheme.regular(),
     );
+  }
+
+  /// Builds a Material You / Dynamic Color [FluxThemeData] derived from
+  /// [ColorScheme.fromSeed]. Brand theme overrides are disabled when
+  /// [config.isActive] is `true`.
+  factory FluxThemeData.dynamic(
+    FluxDynamicColorConfig config, {
+    FluxThemeData? fallback,
+    String? fontFamily,
+  }) {
+    return config.resolveTheme(fallback: fallback, fontFamily: fontFamily);
   }
 
   factory FluxThemeData.fromAppDesignTokens(
