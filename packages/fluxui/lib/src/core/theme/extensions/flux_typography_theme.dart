@@ -136,6 +136,36 @@ final class FluxTypographyTheme extends ThemeExtension<FluxTypographyTheme> {
     );
   }
 
+  /// Adapts a Material 3 [TextTheme] into a [FluxTypographyTheme], filling any
+  /// null styles from [FluxTypographyTheme.regular].
+  factory FluxTypographyTheme.fromTextTheme(
+    TextTheme textTheme, {
+    String? fontFamily,
+    String? monospaceFontFamily = 'monospace',
+  }) {
+    final fallback = FluxTypographyTheme.regular(
+      fontFamily: fontFamily,
+      monospaceFontFamily: monospaceFontFamily,
+    );
+    return FluxTypographyTheme(
+      headerXl: textTheme.displayLarge ?? fallback.headerXl,
+      headerLg: textTheme.displayMedium ?? fallback.headerLg,
+      headerMd: textTheme.displaySmall ?? fallback.headerMd,
+      headerSm: textTheme.headlineLarge ?? fallback.headerSm,
+      headerXs: textTheme.headlineMedium ?? fallback.headerXs,
+      paragraphXl: textTheme.titleLarge ?? fallback.paragraphXl,
+      paragraphLg: textTheme.titleMedium ?? fallback.paragraphLg,
+      paragraphMd: textTheme.bodyLarge ?? fallback.paragraphMd,
+      paragraphSm: textTheme.bodyMedium ?? fallback.paragraphSm,
+      paragraphXs: textTheme.bodySmall ?? fallback.paragraphXs,
+      labelLg: textTheme.labelLarge ?? fallback.labelLg,
+      labelMd: textTheme.labelMedium ?? fallback.labelMd,
+      labelSm: textTheme.labelSmall ?? fallback.labelSm,
+      fontFamily: fontFamily,
+      monospaceFontFamily: monospaceFontFamily,
+    );
+  }
+
   /// Adapts legacy [AppTypographyTokens] into [FluxTypographyTheme].
   factory FluxTypographyTheme.fromAppTypography(
     AppTypographyTokens tokens, {
@@ -182,6 +212,33 @@ final class FluxTypographyTheme extends ThemeExtension<FluxTypographyTheme> {
 
   /// Returns a monospace [TextStyle] based on [paragraphSm].
   TextStyle get code => paragraphSm.copyWith(fontFamily: monospaceFontFamily);
+
+  /// Maps every FluxUI typography token to a Material 3 [TextTheme].
+  TextTheme toTextTheme({Color? foreground}) {
+    final base = TextTheme(
+      displayLarge: headerXl,
+      displayMedium: headerLg,
+      displaySmall: headerMd,
+      headlineLarge: headerSm,
+      headlineMedium: headerXs,
+      headlineSmall: paragraphXl,
+      titleLarge: paragraphXl,
+      titleMedium: paragraphLg,
+      titleSmall: labelLg,
+      bodyLarge: paragraphMd,
+      bodyMedium: paragraphSm,
+      bodySmall: paragraphXs,
+      labelLarge: labelLg,
+      labelMedium: labelMd,
+      labelSmall: labelSm,
+    );
+
+    if (foreground == null) {
+      return base;
+    }
+
+    return base.apply(bodyColor: foreground, displayColor: foreground);
+  }
 
   @override
   FluxTypographyTheme copyWith({

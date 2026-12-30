@@ -196,26 +196,7 @@ final class FluxThemeData {
   }) {
     final scheme = colorSchemeOverride ?? colors.toColorScheme();
 
-    final textTheme = TextTheme(
-      displayLarge: typography.headerXl,
-      displayMedium: typography.headerLg,
-      displaySmall: typography.headerMd,
-      headlineLarge: typography.headerSm,
-      headlineMedium: typography.headerXs,
-      headlineSmall: typography.paragraphXl,
-      titleLarge: typography.paragraphXl,
-      titleMedium: typography.paragraphLg,
-      titleSmall: typography.labelLg,
-      bodyLarge: typography.paragraphMd,
-      bodyMedium: typography.paragraphSm,
-      bodySmall: typography.paragraphXs,
-      labelLarge: typography.labelLg,
-      labelMedium: typography.labelMd,
-      labelSmall: typography.labelSm,
-    ).apply(
-      bodyColor: colors.foreground,
-      displayColor: colors.foreground,
-    );
+    final textTheme = typography.toTextTheme(foreground: colors.foreground);
 
     final legacyTokens = AppDesignTokens(
       colors: colors.toAppColorTokens(),
