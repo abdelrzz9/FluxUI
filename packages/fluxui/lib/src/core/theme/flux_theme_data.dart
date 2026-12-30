@@ -194,36 +194,7 @@ final class FluxThemeData {
     bool useMaterial3 = true,
     ColorScheme? colorSchemeOverride,
   }) {
-    final scheme = colorSchemeOverride ??
-        ColorScheme(
-          brightness: colors.brightness,
-          primary: colors.primary,
-          onPrimary: colors.primaryForeground,
-          primaryContainer: colors.accent,
-          onPrimaryContainer: colors.accentForeground,
-          secondary: colors.secondary,
-          onSecondary: colors.secondaryForeground,
-          secondaryContainer: colors.muted,
-          onSecondaryContainer: colors.foreground,
-          tertiary: colors.chart4,
-          onTertiary: colors.primaryForeground,
-          error: colors.destructive,
-          onError: colors.destructiveForeground,
-          surface: colors.background,
-          onSurface: colors.foreground,
-          surfaceContainerLow: colors.surface,
-          surfaceContainerHigh: colors.muted,
-          surfaceContainerHighest: colors.muted,
-          onSurfaceVariant: colors.mutedForeground,
-          outline: colors.ring,
-          outlineVariant: colors.border,
-          shadow: colors.shadow,
-          scrim: colors.overlay,
-          inverseSurface: colors.foreground,
-          onInverseSurface: colors.background,
-          inversePrimary: colors.accent,
-          surfaceTint: colors.primary,
-        );
+    final scheme = colorSchemeOverride ?? colors.toColorScheme();
 
     final textTheme = TextTheme(
       displayLarge: typography.headerXl,
