@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+
+import '../theme/extensions/index.dart';
+
+/// Direct [ThemeData] accessors for each focused FluxUI [ThemeExtension],
+/// returning sensible light/dark defaults when an extension has not been
+/// explicitly registered.
+extension FluxThemeDataExtensions on ThemeData {
+  bool get _isDark => brightness == Brightness.dark;
+
+  FluxColorTheme get fluxColors =>
+      extension<FluxColorTheme>() ??
+      (_isDark ? FluxColorTheme.dark() : FluxColorTheme.light());
+
+  FluxTypographyTheme get fluxTypography =>
+      extension<FluxTypographyTheme>() ?? FluxTypographyTheme.regular();
+
+  FluxShapeTheme get fluxShape =>
+      extension<FluxShapeTheme>() ?? FluxShapeTheme.regular();
+
+  FluxSpacingTheme get fluxSpacing =>
+      extension<FluxSpacingTheme>() ?? FluxSpacingTheme.regular();
+
+  FluxShadowTheme get fluxShadows =>
+      extension<FluxShadowTheme>() ??
+      (_isDark ? FluxShadowTheme.dark() : FluxShadowTheme.light());
+
+  FluxAnimationTheme get fluxAnimation =>
+      extension<FluxAnimationTheme>() ?? FluxAnimationTheme.regular();
+
+  FluxIconTheme get fluxIcons =>
+      extension<FluxIconTheme>() ??
+      (_isDark ? FluxIconTheme.dark() : FluxIconTheme.light());
+
+  FluxButtonTheme get fluxButtonTheme =>
+      extension<FluxButtonTheme>() ?? FluxButtonTheme.regular();
+
+  FluxCardTheme get fluxCardTheme =>
+      extension<FluxCardTheme>() ?? FluxCardTheme.regular();
+
+  FluxInputTheme get fluxInputTheme =>
+      extension<FluxInputTheme>() ?? FluxInputTheme.regular();
+
+  FluxNavigationTheme get fluxNavigationTheme =>
+      extension<FluxNavigationTheme>() ?? FluxNavigationTheme.regular();
+
+  FluxOverlayTheme get fluxOverlayTheme =>
+      extension<FluxOverlayTheme>() ?? FluxOverlayTheme.regular();
+}
+
+/// Ergonomic [BuildContext] accessors for each focused FluxUI [ThemeExtension].
+extension FluxBuildContextThemeExtensions on BuildContext {
+  FluxColorTheme get fluxColors => Theme.of(this).fluxColors;
+
+  FluxTypographyTheme get fluxTypography => Theme.of(this).fluxTypography;
+
+  FluxShapeTheme get fluxShape => Theme.of(this).fluxShape;
+
+  FluxSpacingTheme get fluxSpacing => Theme.of(this).fluxSpacing;
+
+  FluxShadowTheme get fluxShadows => Theme.of(this).fluxShadows;
+
+  FluxAnimationTheme get fluxAnimation => Theme.of(this).fluxAnimation;
+
+  FluxIconTheme get fluxIcons => Theme.of(this).fluxIcons;
+
+  FluxButtonTheme get fluxButtonTheme => Theme.of(this).fluxButtonTheme;
+
+  FluxCardTheme get fluxCardTheme => Theme.of(this).fluxCardTheme;
+
+  FluxInputTheme get fluxInputTheme => Theme.of(this).fluxInputTheme;
+
+  FluxNavigationTheme get fluxNavigationTheme =>
+      Theme.of(this).fluxNavigationTheme;
+
+  FluxOverlayTheme get fluxOverlayTheme => Theme.of(this).fluxOverlayTheme;
+}
