@@ -58,6 +58,7 @@ export 'package:flutter_ui_utils/index.dart';
 
 // ── Typography ────────────────────────────────────────────────────────────
 export 'src/core/widgets/app_text.dart';
+export 'src/core/widgets/flux_text.dart';
 
 // ── Buttons ───────────────────────────────────────────────────────────────
 export 'src/components/buttons/app_button.dart';
