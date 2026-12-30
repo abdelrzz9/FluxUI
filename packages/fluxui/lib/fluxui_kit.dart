@@ -44,6 +44,7 @@ library fluxui_kit;
 
 // ── Design system foundation ───────────────────────────────────────────────
 export 'src/tokens/index.dart';
+export 'src/core/icons/index.dart';
 export 'src/core/primitives/index.dart';
 export 'src/core/theme/app_theme.dart';
 export 'src/core/theme/app_theme_tokens.dart';
