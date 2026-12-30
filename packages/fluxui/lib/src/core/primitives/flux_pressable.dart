@@ -504,6 +504,15 @@ class _FluxPressableState extends State<FluxPressable> {
       child: content,
     );
 
+    content = Focus(
+      focusNode: widget.focusNode,
+      autofocus: widget.autofocus,
+      canRequestFocus: interactive && widget.canRequestFocus,
+      skipTraversal: !interactive || widget.skipTraversal,
+      onFocusChange: _setFocused,
+      child: content,
+    );
+
     if (widget.enableKeyboardActivation && widget.onTap != null) {
       content = Actions(
         actions: <Type, Action<Intent>>{
@@ -529,15 +538,6 @@ class _FluxPressableState extends State<FluxPressable> {
         ),
       );
     }
-
-    content = Focus(
-      focusNode: widget.focusNode,
-      autofocus: widget.autofocus,
-      canRequestFocus: interactive && widget.canRequestFocus,
-      skipTraversal: !interactive || widget.skipTraversal,
-      onFocusChange: _setFocused,
-      child: content,
-    );
 
     if (!widget.excludeFromSemantics) {
       content = Semantics(
