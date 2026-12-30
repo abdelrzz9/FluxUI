@@ -55,9 +55,8 @@ final class FluxPressableStyle with Diagnosticable {
       borderRadius: borderRadius != null
           ? WidgetStatePropertyAll<BorderRadiusGeometry?>(borderRadius)
           : null,
-      elevation: elevation != null
-          ? WidgetStatePropertyAll<double?>(elevation)
-          : null,
+      elevation:
+          elevation != null ? WidgetStatePropertyAll<double?>(elevation) : null,
       padding: padding != null
           ? WidgetStatePropertyAll<EdgeInsetsGeometry?>(padding)
           : null,
