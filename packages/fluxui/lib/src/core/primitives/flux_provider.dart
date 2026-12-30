@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/extensions/index.dart';
+import '../theme/flux_high_contrast_theme.dart';
 import '../theme/flux_theme_data.dart';
 
 /// Responsive breakpoint thresholds exposed by [FluxProvider].
@@ -96,6 +97,7 @@ class FluxProvider extends StatelessWidget {
     this.breakpoints = FluxBreakpoints.regular,
     this.mediaQueryData,
     this.useMaterial3 = true,
+    this.respectHighContrast = true,
     this.colorTheme,
     this.typographyTheme,
     this.shapeTheme,
@@ -145,6 +147,10 @@ class FluxProvider extends StatelessWidget {
 
   /// Whether generated [ThemeData] enables Material 3.
   final bool useMaterial3;
+
+  /// Whether to automatically switch to [FluxHighContrastTheme] when
+  /// `MediaQuery.maybeHighContrastOf(context)` is `true`.
+  final bool respectHighContrast;
 
   final FluxColorTheme? colorTheme;
   final FluxTypographyTheme? typographyTheme;
@@ -255,8 +261,15 @@ class FluxProvider extends StatelessWidget {
         MediaQuery.maybePlatformBrightnessOf(context) ??
         Brightness.light;
 
+    final wantsHighContrast = respectHighContrast &&
+        (MediaQuery.maybeHighContrastOf(context) ?? false);
+
     FluxThemeData resolved;
-    if (theme != null) {
+    if (wantsHighContrast && theme == null) {
+      resolved = effectiveBrightness == Brightness.dark
+          ? FluxHighContrastTheme.dark()
+          : FluxHighContrastTheme.light();
+    } else if (theme != null) {
       resolved = theme!;
     } else if (parentScope != null && brightness == null) {
       resolved = parentScope.theme;
