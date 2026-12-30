@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../primitives/flux_provider.dart';
 import '../theme/extensions/index.dart';
 
 /// Direct [ThemeData] accessors for each focused FluxUI [ThemeExtension],
@@ -74,4 +75,10 @@ extension FluxBuildContextThemeExtensions on BuildContext {
       Theme.of(this).fluxNavigationTheme;
 
   FluxOverlayTheme get fluxOverlayTheme => Theme.of(this).fluxOverlayTheme;
+
+  /// Whether high-contrast mode is active via [FluxProvider] or the platform
+  /// [MediaQuery.highContrastOf].
+  bool get isHighContrast =>
+      (FluxProvider.maybeOf(this)?.isHighContrast ?? false) ||
+      (MediaQuery.maybeHighContrastOf(this) ?? false);
 }
