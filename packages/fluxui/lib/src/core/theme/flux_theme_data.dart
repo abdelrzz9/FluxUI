@@ -167,6 +167,27 @@ final class FluxThemeData {
     );
   }
 
+  /// Smoothly interpolates between two [FluxThemeData] instances for `t`
+  /// clamped to `[0.0, 1.0]`.
+  static FluxThemeData lerp(FluxThemeData a, FluxThemeData b, double t) {
+    final clamped = t.clamp(0.0, 1.0);
+    return FluxThemeData(
+      colors: a.colors.lerp(b.colors, clamped),
+      typography: a.typography.lerp(b.typography, clamped),
+      shape: a.shape.lerp(b.shape, clamped),
+      spacing: a.spacing.lerp(b.spacing, clamped),
+      shadows: a.shadows.lerp(b.shadows, clamped),
+      animation: a.animation.lerp(b.animation, clamped),
+      icons: a.icons.lerp(b.icons, clamped),
+      button: a.button.lerp(b.button, clamped),
+      card: a.card.lerp(b.card, clamped),
+      input: a.input.lerp(b.input, clamped),
+      navigation: a.navigation.lerp(b.navigation, clamped),
+      overlay: a.overlay.lerp(b.overlay, clamped),
+      isHighContrast: clamped < 0.5 ? a.isHighContrast : b.isHighContrast,
+    );
+  }
+
   /// Builds a Material 3 [ThemeData] containing all FluxUI extensions as well
   /// as the legacy [AppThemeTokens] bridge for backwards compatibility.
   ThemeData toThemeData({
