@@ -130,6 +130,64 @@ final class FluxColorTheme extends ThemeExtension<FluxColorTheme> {
         chart5: Color(0xFF38BDF8),
       );
 
+  /// Creates a [FluxColorTheme] from a Material 3 [ColorScheme].
+  ///
+  /// When [tonalSurface] is `true`, [card] and [popover] use the Material 3
+  /// tonal surface container roles.
+  factory FluxColorTheme.fromColorScheme(
+    ColorScheme scheme, {
+    bool tonalSurface = false,
+  }) {
+    final isDark = scheme.brightness == Brightness.dark;
+    final base = isDark ? FluxColorTheme.dark() : FluxColorTheme.light();
+    final surfaceColor = scheme.surfaceContainerLow;
+    final cardColor =
+        tonalSurface ? scheme.surfaceContainer : scheme.surfaceContainerLow;
+    final popoverColor =
+        tonalSurface ? scheme.surfaceContainerHigh : scheme.surfaceContainerLow;
+
+    return FluxColorTheme(
+      brightness: scheme.brightness,
+      background: scheme.surface,
+      foreground: scheme.onSurface,
+      primary: scheme.primary,
+      primaryForeground: scheme.onPrimary,
+      secondary: scheme.secondary,
+      secondaryForeground: scheme.onSecondary,
+      accent: scheme.primaryContainer,
+      accentForeground: scheme.onPrimaryContainer,
+      surface: surfaceColor,
+      surfaceForeground: scheme.onSurface,
+      card: cardColor,
+      cardForeground: scheme.onSurface,
+      popover: popoverColor,
+      popoverForeground: scheme.onSurface,
+      muted: scheme.surfaceContainerHigh,
+      mutedForeground: scheme.onSurfaceVariant,
+      destructive: scheme.error,
+      destructiveForeground: scheme.onError,
+      success: base.success,
+      successForeground: base.successForeground,
+      warning: base.warning,
+      warningForeground: base.warningForeground,
+      info: scheme.tertiary,
+      infoForeground: scheme.onTertiary,
+      border: scheme.outlineVariant,
+      borderStrong: scheme.outline,
+      input: surfaceColor,
+      ring: scheme.outline,
+      disabled: scheme.onSurface.withValues(alpha: 0.38),
+      disabledForeground: scheme.onSurface.withValues(alpha: 0.38),
+      overlay: scheme.scrim,
+      shadow: scheme.shadow,
+      chart1: scheme.primary,
+      chart2: scheme.secondary,
+      chart3: scheme.tertiary,
+      chart4: scheme.primaryContainer,
+      chart5: scheme.tertiaryContainer,
+    );
+  }
+
   /// Adapts legacy [AppColorTokens] into [FluxColorTheme].
   factory FluxColorTheme.fromAppColors(
     AppColorTokens colors, {
@@ -217,6 +275,42 @@ final class FluxColorTheme extends ThemeExtension<FluxColorTheme> {
   final Color chart3;
   final Color chart4;
   final Color chart5;
+
+  /// Maps this [FluxColorTheme] to a Material 3 [ColorScheme].
+  ColorScheme toColorScheme() {
+    return ColorScheme(
+      brightness: brightness,
+      primary: primary,
+      onPrimary: primaryForeground,
+      primaryContainer: accent,
+      onPrimaryContainer: accentForeground,
+      secondary: secondary,
+      onSecondary: secondaryForeground,
+      secondaryContainer: muted,
+      onSecondaryContainer: foreground,
+      tertiary: chart4,
+      onTertiary: primaryForeground,
+      tertiaryContainer: chart5,
+      onTertiaryContainer: foreground,
+      error: destructive,
+      onError: destructiveForeground,
+      surface: background,
+      onSurface: foreground,
+      surfaceContainerLow: surface,
+      surfaceContainer: card,
+      surfaceContainerHigh: muted,
+      surfaceContainerHighest: muted,
+      onSurfaceVariant: mutedForeground,
+      outline: ring,
+      outlineVariant: border,
+      shadow: shadow,
+      scrim: overlay,
+      inverseSurface: foreground,
+      onInverseSurface: background,
+      inversePrimary: accent,
+      surfaceTint: primary,
+    );
+  }
 
   /// Converts this [FluxColorTheme] back to [AppColorTokens] for backward
   /// compatibility with legacy `App*` components.
