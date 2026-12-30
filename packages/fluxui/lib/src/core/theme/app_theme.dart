@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ui_tokens/index.dart';
 
 import 'app_theme_tokens.dart';
+import 'flux_theme_data.dart';
 
 abstract final class AppTheme {
   static ThemeData light({
@@ -109,8 +110,13 @@ abstract final class AppTheme {
         thickness: 1,
         space: resolved.spacing.lg,
       ),
-      extensions: <ThemeExtension<dynamic>>[
+      extensions: [
         AppThemeTokens.fromDesignTokens(resolved),
+        ...FluxThemeData.fromAppDesignTokens(
+          resolved,
+          brightness: brightness,
+          fontFamily: fontFamily,
+        ).extensions,
       ],
     );
   }
