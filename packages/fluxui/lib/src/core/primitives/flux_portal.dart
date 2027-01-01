@@ -167,15 +167,24 @@ class _FluxPortalState extends State<FluxPortal> {
   void didUpdateWidget(covariant FluxPortal oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.visible && !oldWidget.visible) {
-      _insertEntry();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && widget.visible) {
+          _insertEntry();
+        }
+      });
     } else if (!widget.visible && oldWidget.visible) {
       _showing = false;
       _markEntryDirty();
     } else if (widget.zIndex != oldWidget.zIndex && _entry != null) {
-      _removeEntry();
-      if (widget.visible) {
-        _insertEntry();
-      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) {
+          return;
+        }
+        _removeEntry();
+        if (widget.visible) {
+          _insertEntry();
+        }
+      });
     } else if (_entry != null) {
       _markEntryDirty();
     }

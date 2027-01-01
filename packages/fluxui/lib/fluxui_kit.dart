@@ -78,6 +78,7 @@ export 'src/components/display/app_carousel.dart';
 export 'src/components/feedback/app_alert.dart';
 export 'src/components/feedback/app_bottom_sheet.dart';
 export 'src/components/feedback/app_dialog.dart';
+export 'src/components/feedback/flux_popover.dart';
 export 'src/components/feedback/app_progress.dart';
 export 'src/components/feedback/app_skeleton.dart';
 export 'src/components/feedback/app_toast.dart';
@@ -99,6 +100,7 @@ export 'src/components/layouts/v_stack.dart';
 export 'src/components/navigation/app_app_bar.dart';
 export 'src/components/navigation/app_bottom_nav.dart';
 export 'src/components/navigation/app_navigation_menu.dart';
+export 'src/components/navigation/flux_dropdown_menu.dart';
 export 'src/components/navigation/app_pagination.dart';
 export 'src/components/navigation/app_tabs.dart';
 
