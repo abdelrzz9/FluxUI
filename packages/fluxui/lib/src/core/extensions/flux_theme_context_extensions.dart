@@ -42,6 +42,9 @@ extension FluxThemeDataExtensions on ThemeData {
   FluxCheckboxTheme get fluxCheckboxTheme =>
       extension<FluxCheckboxTheme>() ?? FluxCheckboxTheme.regular();
 
+  FluxInputOtpTheme get fluxInputOtpTheme =>
+      extension<FluxInputOtpTheme>() ?? FluxInputOtpTheme.regular();
+
   FluxInputTheme get fluxInputTheme =>
       extension<FluxInputTheme>() ?? FluxInputTheme.regular();
 
@@ -73,6 +76,8 @@ extension FluxBuildContextThemeExtensions on BuildContext {
   FluxCardTheme get fluxCardTheme => Theme.of(this).fluxCardTheme;
 
   FluxCheckboxTheme get fluxCheckboxTheme => Theme.of(this).fluxCheckboxTheme;
+
+  FluxInputOtpTheme get fluxInputOtpTheme => Theme.of(this).fluxInputOtpTheme;
 
   FluxInputTheme get fluxInputTheme => Theme.of(this).fluxInputTheme;
 
