@@ -114,3 +114,4 @@ export 'src/components/selection/flux_checkbox.dart';
 export 'src/components/selection/app_chip.dart';
 export 'src/components/selection/app_radio.dart';
 export 'src/components/selection/app_switch.dart';
+export 'src/components/selection/flux_switch.dart';
