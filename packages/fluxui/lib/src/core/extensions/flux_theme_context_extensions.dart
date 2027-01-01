@@ -60,6 +60,9 @@ extension FluxThemeDataExtensions on ThemeData {
   FluxRadioTheme get fluxRadioTheme =>
       extension<FluxRadioTheme>() ?? FluxRadioTheme.regular();
 
+  FluxSelectTheme get fluxSelectTheme =>
+      extension<FluxSelectTheme>() ?? FluxSelectTheme.regular();
+
   FluxSliderTheme get fluxSliderTheme =>
       extension<FluxSliderTheme>() ?? FluxSliderTheme.regular();
 
@@ -105,6 +108,8 @@ extension FluxBuildContextThemeExtensions on BuildContext {
   FluxOverlayTheme get fluxOverlayTheme => Theme.of(this).fluxOverlayTheme;
 
   FluxRadioTheme get fluxRadioTheme => Theme.of(this).fluxRadioTheme;
+
+  FluxSelectTheme get fluxSelectTheme => Theme.of(this).fluxSelectTheme;
 
   FluxSliderTheme get fluxSliderTheme => Theme.of(this).fluxSliderTheme;
 
