@@ -68,6 +68,7 @@ export 'src/components/buttons/flux_button.dart';
 
 // ── Cards ─────────────────────────────────────────────────────────────────
 export 'src/components/cards/app_card.dart';
+export 'src/components/cards/flux_card.dart';
 
 // ── Display ───────────────────────────────────────────────────────────────
 export 'src/components/display/app_avatar.dart';
