@@ -120,7 +120,8 @@ extension FluxBuildContextThemeExtensions on BuildContext {
 
   FluxSwitchTheme get fluxSwitchTheme => Theme.of(this).fluxSwitchTheme;
 
-  FluxTextFieldTheme get fluxTextFieldTheme => Theme.of(this).fluxTextFieldTheme;
+  FluxTextFieldTheme get fluxTextFieldTheme =>
+      Theme.of(this).fluxTextFieldTheme;
 
   /// Whether high-contrast mode is active via [FluxProvider] or the platform
   /// [MediaQuery.highContrastOf].
