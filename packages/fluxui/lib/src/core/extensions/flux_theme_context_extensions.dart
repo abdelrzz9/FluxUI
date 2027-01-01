@@ -56,6 +56,9 @@ extension FluxThemeDataExtensions on ThemeData {
 
   FluxOverlayTheme get fluxOverlayTheme =>
       extension<FluxOverlayTheme>() ?? FluxOverlayTheme.regular();
+
+  FluxSliderTheme get fluxSliderTheme =>
+      extension<FluxSliderTheme>() ?? FluxSliderTheme.regular();
 }
 
 /// Ergonomic [BuildContext] accessors for each focused FluxUI [ThemeExtension].
@@ -91,6 +94,8 @@ extension FluxBuildContextThemeExtensions on BuildContext {
       Theme.of(this).fluxNavigationTheme;
 
   FluxOverlayTheme get fluxOverlayTheme => Theme.of(this).fluxOverlayTheme;
+
+  FluxSliderTheme get fluxSliderTheme => Theme.of(this).fluxSliderTheme;
 
   /// Whether high-contrast mode is active via [FluxProvider] or the platform
   /// [MediaQuery.highContrastOf].

@@ -11,5 +11,6 @@ export 'flux_navigation_theme.dart';
 export 'flux_overlay_theme.dart';
 export 'flux_shadow_theme.dart';
 export 'flux_shape_theme.dart';
+export 'flux_slider_theme.dart';
 export 'flux_spacing_theme.dart';
 export 'flux_typography_theme.dart';
