@@ -122,5 +122,42 @@ void main() {
       expect(buttonTheme.borderRadius, 16);
       expect(iconTheme.md, 20);
     });
+
+    test('FluxThemeData registers and lerps all component ThemeExtensions', () {
+      final a = FluxThemeData.light();
+      final b = a.copyWith(
+        avatar: FluxAvatarTheme.regular().copyWith(sizeMd: 48),
+        checkbox: FluxCheckboxTheme.regular().copyWith(sizeMd: 24),
+        dropdownMenu: FluxDropdownMenuTheme.regular().copyWith(minWidth: 220),
+        inputOtp: FluxInputOtpTheme.regular().copyWith(slotWidth: 56),
+        radio: FluxRadioTheme.regular().copyWith(sizeMd: 24),
+        select: FluxSelectTheme.regular().copyWith(maxMenuHeight: 320),
+        slider: FluxSliderTheme.regular().copyWith(trackHeight: 10),
+        switchTheme: FluxSwitchTheme.regular().copyWith(trackWidthMd: 50),
+        textField: FluxTextFieldTheme.regular().copyWith(borderRadius: 14),
+      );
+
+      final themeData = b.toThemeData();
+      expect(themeData.extension<FluxAvatarTheme>()?.sizeMd, 48);
+      expect(themeData.extension<FluxCheckboxTheme>()?.sizeMd, 24);
+      expect(themeData.extension<FluxDropdownMenuTheme>()?.minWidth, 220);
+      expect(themeData.extension<FluxInputOtpTheme>()?.slotWidth, 56);
+      expect(themeData.extension<FluxRadioTheme>()?.sizeMd, 24);
+      expect(themeData.extension<FluxSelectTheme>()?.maxMenuHeight, 320);
+      expect(themeData.extension<FluxSliderTheme>()?.trackHeight, 10);
+      expect(themeData.extension<FluxSwitchTheme>()?.trackWidthMd, 50);
+      expect(themeData.extension<FluxTextFieldTheme>()?.borderRadius, 14);
+
+      final mid = FluxThemeData.lerp(a, b, 0.5);
+      expect(mid.avatar.sizeMd, 44);
+      expect(mid.checkbox.sizeMd, 22);
+      expect(mid.dropdownMenu.minWidth, 200);
+      expect(mid.inputOtp.slotWidth, 52);
+      expect(mid.radio.sizeMd, 22);
+      expect(mid.select.maxMenuHeight, 300);
+      expect(mid.slider.trackHeight, 8);
+      expect(mid.switchTheme.trackWidthMd, 46);
+      expect(mid.textField.borderRadius, 12);
+    });
   });
 }
