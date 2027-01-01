@@ -26,6 +26,75 @@ final class FluxThemeData {
     required this.input,
     required this.navigation,
     required this.overlay,
+    this.avatar = const FluxAvatarTheme(
+      sizeSm: 32,
+      sizeMd: 40,
+      sizeLg: 52,
+      sizeXl: 68,
+      borderWidth: 2,
+    ),
+    this.checkbox = const FluxCheckboxTheme(
+      sizeSm: 16,
+      sizeMd: 20,
+      sizeLg: 24,
+      borderRadius: 5,
+      borderWidth: 1.5,
+      labelGap: 10,
+    ),
+    this.dropdownMenu = const FluxDropdownMenuTheme(
+      minWidth: 180,
+      maxWidth: 320,
+      maxHeight: 360,
+      borderRadius: 10,
+      itemHeight: 36,
+      itemPadding: EdgeInsetsDirectional.symmetric(horizontal: 10, vertical: 6),
+      menuPadding: EdgeInsetsDirectional.all(4),
+      elevation: 8,
+    ),
+    this.inputOtp = const FluxInputOtpTheme(
+      slotWidth: 48,
+      slotHeight: 52,
+      slotGap: 8,
+      borderRadius: 10,
+      borderWidth: 1.5,
+      focusedBorderWidth: 2,
+    ),
+    this.radio = const FluxRadioTheme(
+      sizeSm: 16,
+      sizeMd: 20,
+      sizeLg: 24,
+      borderWidth: 1.75,
+      labelGap: 10,
+      groupSpacing: 10,
+    ),
+    this.select = const FluxSelectTheme(
+      maxMenuHeight: 280,
+      borderRadius: 10,
+      chipSpacing: 6,
+    ),
+    this.slider = const FluxSliderTheme(
+      trackHeight: 6,
+      thumbSize: 20,
+      borderRadius: 999,
+    ),
+    this.switchTheme = const FluxSwitchTheme(
+      trackWidthSm: 32,
+      trackHeightSm: 18,
+      trackWidthMd: 42,
+      trackHeightMd: 24,
+      trackWidthLg: 52,
+      trackHeightLg: 30,
+      thumbPadding: 2,
+      labelGap: 10,
+    ),
+    this.textField = const FluxTextFieldTheme(
+      borderRadius: 10,
+      borderWidth: 1,
+      focusedBorderWidth: 1.75,
+      paddingSm: EdgeInsetsDirectional.symmetric(horizontal: 10, vertical: 8),
+      paddingMd: EdgeInsetsDirectional.symmetric(horizontal: 12, vertical: 11),
+      paddingLg: EdgeInsetsDirectional.symmetric(horizontal: 14, vertical: 14),
+    ),
     this.isHighContrast = false,
   });
 
@@ -127,6 +196,15 @@ final class FluxThemeData {
   final FluxInputTheme input;
   final FluxNavigationTheme navigation;
   final FluxOverlayTheme overlay;
+  final FluxAvatarTheme avatar;
+  final FluxCheckboxTheme checkbox;
+  final FluxDropdownMenuTheme dropdownMenu;
+  final FluxInputOtpTheme inputOtp;
+  final FluxRadioTheme radio;
+  final FluxSelectTheme select;
+  final FluxSliderTheme slider;
+  final FluxSwitchTheme switchTheme;
+  final FluxTextFieldTheme textField;
   final bool isHighContrast;
 
   Brightness get brightness => colors.brightness;
@@ -145,6 +223,15 @@ final class FluxThemeData {
         input,
         navigation,
         overlay,
+        avatar,
+        checkbox,
+        dropdownMenu,
+        inputOtp,
+        radio,
+        select,
+        slider,
+        switchTheme,
+        textField,
       ];
 
   FluxThemeData copyWith({
@@ -160,6 +247,15 @@ final class FluxThemeData {
     FluxInputTheme? input,
     FluxNavigationTheme? navigation,
     FluxOverlayTheme? overlay,
+    FluxAvatarTheme? avatar,
+    FluxCheckboxTheme? checkbox,
+    FluxDropdownMenuTheme? dropdownMenu,
+    FluxInputOtpTheme? inputOtp,
+    FluxRadioTheme? radio,
+    FluxSelectTheme? select,
+    FluxSliderTheme? slider,
+    FluxSwitchTheme? switchTheme,
+    FluxTextFieldTheme? textField,
     bool? isHighContrast,
   }) {
     return FluxThemeData(
@@ -175,6 +271,15 @@ final class FluxThemeData {
       input: input ?? this.input,
       navigation: navigation ?? this.navigation,
       overlay: overlay ?? this.overlay,
+      avatar: avatar ?? this.avatar,
+      checkbox: checkbox ?? this.checkbox,
+      dropdownMenu: dropdownMenu ?? this.dropdownMenu,
+      inputOtp: inputOtp ?? this.inputOtp,
+      radio: radio ?? this.radio,
+      select: select ?? this.select,
+      slider: slider ?? this.slider,
+      switchTheme: switchTheme ?? this.switchTheme,
+      textField: textField ?? this.textField,
       isHighContrast: isHighContrast ?? this.isHighContrast,
     );
   }
@@ -196,6 +301,15 @@ final class FluxThemeData {
       input: a.input.lerp(b.input, clamped),
       navigation: a.navigation.lerp(b.navigation, clamped),
       overlay: a.overlay.lerp(b.overlay, clamped),
+      avatar: a.avatar.lerp(b.avatar, clamped),
+      checkbox: a.checkbox.lerp(b.checkbox, clamped),
+      dropdownMenu: a.dropdownMenu.lerp(b.dropdownMenu, clamped),
+      inputOtp: a.inputOtp.lerp(b.inputOtp, clamped),
+      radio: a.radio.lerp(b.radio, clamped),
+      select: a.select.lerp(b.select, clamped),
+      slider: a.slider.lerp(b.slider, clamped),
+      switchTheme: a.switchTheme.lerp(b.switchTheme, clamped),
+      textField: a.textField.lerp(b.textField, clamped),
       isHighContrast: clamped < 0.5 ? a.isHighContrast : b.isHighContrast,
     );
   }
@@ -304,11 +418,20 @@ final class FluxThemeData {
         other.input == input &&
         other.navigation == navigation &&
         other.overlay == overlay &&
+        other.avatar == avatar &&
+        other.checkbox == checkbox &&
+        other.dropdownMenu == dropdownMenu &&
+        other.inputOtp == inputOtp &&
+        other.radio == radio &&
+        other.select == select &&
+        other.slider == slider &&
+        other.switchTheme == switchTheme &&
+        other.textField == textField &&
         other.isHighContrast == isHighContrast;
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll(<Object?>[
         colors,
         typography,
         shape,
@@ -321,6 +444,15 @@ final class FluxThemeData {
         input,
         navigation,
         overlay,
+        avatar,
+        checkbox,
+        dropdownMenu,
+        inputOtp,
+        radio,
+        select,
+        slider,
+        switchTheme,
+        textField,
         isHighContrast,
-      );
+      ]);
 }
