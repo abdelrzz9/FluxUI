@@ -1,4 +1,5 @@
 export 'flux_animation_theme.dart';
+export 'flux_avatar_theme.dart';
 export 'flux_button_theme.dart';
 export 'flux_card_theme.dart';
 export 'flux_checkbox_theme.dart';
