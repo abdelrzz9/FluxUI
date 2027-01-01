@@ -72,7 +72,9 @@ export 'src/components/cards/flux_card.dart';
 
 // ── Display ───────────────────────────────────────────────────────────────
 export 'src/components/display/app_avatar.dart';
+export 'src/components/display/flux_avatar.dart';
 export 'src/components/display/app_badge.dart';
+export 'src/components/display/flux_badge.dart';
 export 'src/components/display/app_carousel.dart';
 
 // ── Feedback ──────────────────────────────────────────────────────────────

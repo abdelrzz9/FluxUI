@@ -29,6 +29,9 @@ extension FluxThemeDataExtensions on ThemeData {
   FluxAnimationTheme get fluxAnimation =>
       extension<FluxAnimationTheme>() ?? FluxAnimationTheme.regular();
 
+  FluxAvatarTheme get fluxAvatarTheme =>
+      extension<FluxAvatarTheme>() ?? FluxAvatarTheme.regular();
+
   FluxIconTheme get fluxIcons =>
       extension<FluxIconTheme>() ??
       (_isDark ? FluxIconTheme.dark() : FluxIconTheme.light());
@@ -86,6 +89,8 @@ extension FluxBuildContextThemeExtensions on BuildContext {
   FluxShadowTheme get fluxShadows => Theme.of(this).fluxShadows;
 
   FluxAnimationTheme get fluxAnimation => Theme.of(this).fluxAnimation;
+
+  FluxAvatarTheme get fluxAvatarTheme => Theme.of(this).fluxAvatarTheme;
 
   FluxIconTheme get fluxIcons => Theme.of(this).fluxIcons;
 
