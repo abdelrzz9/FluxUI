@@ -85,6 +85,7 @@ export 'src/components/feedback/app_toast.dart';
 // ── Inputs ────────────────────────────────────────────────────────────────
 export 'src/components/inputs/app_combobox.dart';
 export 'src/components/inputs/app_otp_field.dart';
+export 'src/components/inputs/flux_input_otp.dart';
 export 'src/components/inputs/app_search_bar.dart';
 export 'src/components/inputs/app_slider.dart';
 export 'src/components/inputs/app_text_field.dart';
