@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.0
+
+### Added
+
+- **Composable Theme Architecture (`FluxThemeData`)** with 21 focused Material 3 `ThemeExtension`s (`FluxColorTheme`, `FluxTypographyTheme`, `FluxShapeTheme`, `FluxSpacingTheme`, `FluxShadowTheme`, `FluxAnimationTheme`, `FluxIconTheme`, and per-component theme extensions) with full `lerp`, `copyWith`, `merge`, and `BuildContext` accessors (`context.fluxColors`, `context.fluxButtonTheme`, etc.).
+- **Accessibility & Material You:** `FluxHighContrastTheme` (WCAG AAA light/dark), `FluxDynamicColorConfig` (`FluxThemeData.dynamic`), and bidirectional Material 3 `ColorScheme` / `TextTheme` mapping.
+- **Core Primitives:** `FluxPressable`, `FluxFocusRing`, `FluxPortal`, `FluxAnimatedVisibility`, `FluxProvider`, `FluxIcon` / `FluxIcons`, and `FluxText`.
+- **Idiomatic `Flux*` Components:**
+  - `FluxButton` (primary, secondary, outline, ghost, destructive; `styleFrom`, `Hero`, loading widget)
+  - `FluxCheckbox` (tristate indeterminate dash, controlled/uncontrolled, RTL, `FluxCheckboxTheme`)
+  - `FluxSwitch` (`WidgetStateProperty` track/thumb colors, RTL animated thumb, `FluxSwitchTheme`)
+  - `FluxRadio` & `FluxRadioGroup` (generic `InheritedWidget` group, animated indicator, `FluxRadioTheme`)
+  - `FluxSlider` & `FluxSlider.range` (single/dual thumb, continuous & discrete, tooltips, RTL, keyboard support, `FluxSliderTheme`)
+  - `FluxTextField`, `FluxTextField.textarea`, `FluxTextField.password` (outlined/filled, validation states, counter, `RestorationMixin`, `FluxTextFieldTheme`)
+  - `FluxSearchField` (built on `FluxTextField`, debounced `onSearch`, clear button)
+  - `FluxInputOtp` (clipboard paste, RTL, per-slot semantics, `RestorationMixin`, `FluxInputOtpTheme`)
+  - `FluxDropdownMenu` & `FluxPopover` (`FluxPortal` positioning, `FocusScope` keyboard navigation, `.item`, `.separator`, `.group`, `.checkboxItem`, `.radioItem`, `.submenu`, `FluxDropdownMenuTheme`)
+  - `FluxSelect` & `FluxSelect.multiple` (built on `FluxTextField` + `FluxDropdownMenu`, search, `onCreate`, clearable, `FluxSelectTheme`)
+  - `FluxCard` (elevated, outlined, tonal, ghost; `FluxPressable`, `Hero`, `FluxCardTheme`)
+  - `FluxAvatar` & `FluxBadge` (image, auto initials, fallback icon, badge overlay, `Hero`, `FluxAvatarTheme`)
+
+### Fixed
+
+- Deferred `FluxFocusRing` overlay hide during `SchedulerPhase.persistentCallbacks` to prevent `OverlayPortal` assertions on rapid focus transitions.
+- Deferred `FluxPortal` overlay insertion during `didUpdateWidget` to post-frame to prevent `OverlayState.setState` during build.
+
 ## 0.2.0
 
 ### Changed

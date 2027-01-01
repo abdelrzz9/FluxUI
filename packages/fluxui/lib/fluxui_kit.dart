@@ -1,8 +1,9 @@
-/// FluxUI — A token-driven Flutter UI system.
+/// FluxUI — A token-driven, accessible Flutter UI design system.
 ///
-/// FluxUI provides 30+ production-ready widgets built on typed design tokens.
-/// Every color, spacing value, and typography style resolves through
-/// [AppDesignTokens] — zero hardcoded values.
+/// FluxUI provides production-ready widgets built on 21 focused Material 3
+/// [ThemeExtension]s, shared interaction primitives ([FluxPressable],
+/// [FluxFocusRing], [FluxPortal], [FluxAnimatedVisibility]), high-contrast
+/// accessibility themes, and Material You dynamic color derivation.
 ///
 /// ## Quick start
 ///
@@ -17,28 +18,19 @@
 ///   @override
 ///   Widget build(BuildContext context) {
 ///     return MaterialApp(
-///       theme: AppTheme.light(),
-///       darkTheme: AppTheme.dark(),
+///       theme: FluxThemeData.light().toThemeData(),
+///       darkTheme: FluxThemeData.dark().toThemeData(),
 ///       home: Scaffold(
 ///         body: Center(
-///           child: AppButton(text: 'Hello FluxUI', onPressed: () {}),
+///           child: FluxButton(
+///             onPressed: () {},
+///             child: const Text('Hello FluxUI'),
+///           ),
 ///         ),
 ///       ),
 ///     );
 ///   }
 /// }
-/// ```
-///
-/// ## Custom branding
-///
-/// ```dart
-/// final myTokens = AppDesignTokens.light.copyWith(
-///   colors: AppColorTokens.light.copyWith(primary: Color(0xFF6366F1)),
-/// );
-///
-/// MaterialApp(
-///   theme: AppTheme.custom(tokens: myTokens, brightness: Brightness.light),
-/// );
 /// ```
 library fluxui_kit;
 
