@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../extensions/flux_theme_context_extensions.dart';
 
@@ -193,9 +194,25 @@ class _FluxFocusRingState extends State<FluxFocusRing>
     }
   }
 
-  void _handleAnimationStatus(AnimationStatus status) {
-    if (status == AnimationStatus.dismissed && _overlayController.isShowing) {
+  void _safeHideOverlay() {
+    if (!_overlayController.isShowing) {
+      return;
+    }
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_isVisible && _overlayController.isShowing) {
+          _overlayController.hide();
+        }
+      });
+    } else {
       _overlayController.hide();
+    }
+  }
+
+  void _handleAnimationStatus(AnimationStatus status) {
+    if (status == AnimationStatus.dismissed) {
+      _safeHideOverlay();
     }
   }
 
@@ -229,9 +246,7 @@ class _FluxFocusRingState extends State<FluxFocusRing>
     } else {
       if (immediate) {
         _controller.value = 0.0;
-        if (_overlayController.isShowing) {
-          _overlayController.hide();
-        }
+        _safeHideOverlay();
       } else {
         _controller.reverse();
       }

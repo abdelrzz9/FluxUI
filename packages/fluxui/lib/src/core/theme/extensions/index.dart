@@ -4,6 +4,7 @@ export 'flux_card_theme.dart';
 export 'flux_checkbox_theme.dart';
 export 'flux_color_theme.dart';
 export 'flux_icon_theme.dart';
+export 'flux_input_otp_theme.dart';
 export 'flux_input_theme.dart';
 export 'flux_navigation_theme.dart';
 export 'flux_overlay_theme.dart';
