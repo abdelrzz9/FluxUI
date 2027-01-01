@@ -91,6 +91,7 @@ export 'src/components/inputs/app_search_bar.dart';
 export 'src/components/inputs/app_slider.dart';
 export 'src/components/inputs/flux_slider.dart';
 export 'src/components/inputs/app_text_field.dart';
+export 'src/components/inputs/flux_text_field.dart';
 
 // ── Layouts ───────────────────────────────────────────────────────────────
 export 'src/components/layouts/gap.dart';
